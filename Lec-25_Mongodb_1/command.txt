@@ -1,0 +1,44 @@
+1. show dbs
+//it shows all the exiting database
+Note: by default you are on test database
+
+2. use webDevLiveBatch (Database_Name)
+
+it switch to database with <Database_Name>
+
+Note: if database doesnot exit it will create the database
+
+3. create collection
+db.createCollection("posts")
+
+4. show collections
+posts
+users
+webDevLiveBatch> db.users.insertOne({"name":"Nitesh"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6ace44ffaa8fedfad42522a2')
+}
+webDevLiveBatch> db.users.insertMany([{name:"Raghav",age:24},{name:"Prince",address:"faridabad"},{name:"Neha",age:20,address:"delhi",college:"ssdfsdfs"}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6ace4634aa8fedfad42522a3'),
+    '1': ObjectId('6ace4634aa8fedfad42522a4'),
+    '2': ObjectId('6ace4634aa8fedfad42522a5')
+  }
+}
+
+5. read Many 
+   db.users.find()
+
+6. read single
+    db.users.findOne({name:"Prince"})
+{
+  _id: ObjectId('6ace4634aa8fedfad42522a4'),
+  name: 'Prince',
+  address: 'faridabad'
+}
+
+7. update 
+ db.users.updateOne({_id:ObjectId('6ace4a4caa8fedfad42522a8')},{$set:{attendance:80}})
